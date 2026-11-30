@@ -1,0 +1,10 @@
+# 本地构建产物
+dist/
+.bin/
+__pycache__/
+*.pyc
+*.mrs
+
+# 本地临时目录 / 抓取结果 / 验证报告（含本机路径）
+dist-remote/
+verify-report.json

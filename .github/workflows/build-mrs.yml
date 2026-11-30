@@ -1,0 +1,72 @@
+name: build-mrs
+
+on:
+  # UTC 02:00 = 北京时间 10:00。Actions 在整点高峰可能延迟 5–30 分钟，偶尔丢一次；
+  # workflow_dispatch 用于手动补跑/测试。
+  schedule:
+    - cron: '0 2 * * *'
+  # 推送到 main 立即构建一次：用于首次冷启动，也让改动 scripts/ 后能马上验证而不必等次日。
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '跳过缩水保护（gfw 条数骤降时使用）'
+        type: boolean
+        default: false
+      skip_publish:
+        description: '只构建不发布（产物仅上传 artifact）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-mrs
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+  # latest = 每次用最新内核；若加载端内核较旧且读取 mrs 报错，改成固定版本（如 v1.19.31）
+  MIHOMO_VERSION: latest
+  MIN_GFW_DOMAINS: '3000'
+  MIN_MRS_BYTES: '10240'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装 mihomo（convert-ruleset）
+        run: bash scripts/install-mihomo.sh .bin
+
+      - name: 生成 .mrs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS="--out dist --mihomo .bin/mihomo"
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python scripts/build_rules.py $ARGS
+
+      - name: 上传产物（回滚参考，保留 14 天）
+        uses: actions/upload-artifact@v4
+        with:
+          name: mrs-${{ github.run_number }}
+          path: dist
+          retention-days: 14
+          if-no-files-found: error
+
+      # 阈值/校验任一失败，上面步骤已 exit 1，不会走到这里，线上 gh-pages 保持旧版本
+      - name: 强制发布到 gh-pages
+        if: ${{ inputs.skip_publish != true }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish.sh dist

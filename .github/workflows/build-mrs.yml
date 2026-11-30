@@ -29,8 +29,10 @@ concurrency:
 
 env:
   TZ: Asia/Shanghai
-  # latest = 每次用最新内核；若加载端内核较旧且读取 mrs 报错，改成固定版本（如 v1.19.31）
-  MIHOMO_VERSION: latest
+  # 固定成加载端（GL-MT3600BE 的 clash.meta/v1.19.31）同版本。
+  # 生成端与加载端一致时，才不会出现「上游改了 mrs 格式 → 构建成功 → 路由器加载报错」这种最难排查的组合。
+  # 需要升级内核时，两端一起升。
+  MIHOMO_VERSION: v1.19.31
   MIN_GFW_DOMAINS: '3000'
   MIN_MRS_BYTES: '10240'
 

@@ -36,9 +36,17 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -q --orphan gh-pages
 
+echo "---- dist 内容 ----"
+( cd "$DIST" && find . -path ./.git -prune -o -type f -print | sort )
+
 cp -a "$DIST"/. .
 git add -A
 git commit -q -m "rules: $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+
+# 诊断：gh-pages 上曾出现 router/ 目录缺失，这里把实际提交清单打出来便于定位
+echo "---- 已提交文件 ----"
+git ls-tree -r --name-only HEAD
+
 git push -q --force \
   "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
   gh-pages

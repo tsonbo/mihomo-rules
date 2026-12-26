@@ -1,0 +1,225 @@
+{
+  "generated_at": "2026-12-26T07:56:35Z",
+  "generated_at_beijing": "2026-12-26 15:56:35 +08:00",
+  "repository": "tsonbo/mihomo-rules",
+  "mihomo_version": "Mihomo Meta v1.19.31 linux amd64 with go1.26.8 Mon Sep 14 13:20:38 UTC 2026",
+  "files": {
+    "zoo-gfw-domain.mrs": {
+      "behavior": "domain",
+      "format": "mrs",
+      "count": 4432,
+      "snapshot": "snapshot/zoo-gfw-domain.txt",
+      "bytes": 34875,
+      "md5": "3ae7f980324b9bcbc6820d4587005400",
+      "sha256": "96c5e9078b5680f7fc17bbec1ce1895ebbc151e091bb7859cecd8a968a855902",
+      "min_bytes_threshold": 10240
+    },
+    "zoo-private.mrs": {
+      "behavior": "domain",
+      "format": "mrs",
+      "count": 132,
+      "snapshot": "snapshot/zoo-private.txt",
+      "bytes": 787,
+      "md5": "d2d31c436ab60f6e98dc2566421207f5",
+      "sha256": "779e3ae2d9d3ad8b853627d9ec6585b3c91fc3d36f62b553ff4091c2bc08f3bc",
+      "min_bytes_threshold": 512
+    },
+    "zoo-cn-domain.mrs": {
+      "behavior": "domain",
+      "format": "mrs",
+      "count": 108628,
+      "bytes": 521012,
+      "md5": "e44ca0619061981ffc48dcfafb983d97",
+      "sha256": "aac2c8fa47c478e1b0f269391a6da9e3a33af590030c93884b206d3d0d356006",
+      "mirrored": true,
+      "upstream": "MetaCubeX/meta-rules-dat::geo/geosite/cn.mrs",
+      "upstream_url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
+      "upstream_commit": {
+        "sha": "e3cc6f2a78092bb9cd4edbdd86555443951fd714",
+        "date": "2026-12-26T02:31:35Z"
+      },
+      "last_modified": null,
+      "etag": "\"22b4faf5306e8ec314bc3ce29a23e775b796e111a9f24edb75e912cc023b76aa\"",
+      "min_bytes_threshold": 10240
+    },
+    "zoo-cn-ip.mrs": {
+      "behavior": "ipcidr",
+      "format": "mrs",
+      "count": 5404,
+      "bytes": 24702,
+      "md5": "75b29830dfc9a98cfebe77bfb58c7fa4",
+      "sha256": "4eb1cd9f0d95c3fafd0dedf9f4b8b8307b4c4a965d332ad72217f4ad2778c247",
+      "mirrored": true,
+      "upstream": "MetaCubeX/meta-rules-dat::geo/geoip/cn.mrs",
+      "upstream_url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs",
+      "upstream_commit": {
+        "sha": "e3cc6f2a78092bb9cd4edbdd86555443951fd714",
+        "date": "2026-12-26T02:31:35Z"
+      },
+      "last_modified": null,
+      "etag": "\"35ca615216fd051d9636fd4fba16cbbcb9ecce322c76b88a043d8c92276d4b9a\"",
+      "min_bytes_threshold": 10240
+    },
+    "zoo-ads.mrs": {
+      "behavior": "domain",
+      "format": "mrs",
+      "count": 916,
+      "bytes": 8341,
+      "md5": "473c27550e136b3a4efafb087f1fe0dc",
+      "sha256": "da6584bedc88a7bcefb6d4349cf923d94a80ff5758b847a816926f93df96d61b",
+      "mirrored": true,
+      "upstream": "MetaCubeX/meta-rules-dat::geo/geosite/category-ads-all.mrs",
+      "upstream_url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs",
+      "upstream_commit": {
+        "sha": "e3cc6f2a78092bb9cd4edbdd86555443951fd714",
+        "date": "2026-12-26T02:31:35Z"
+      },
+      "last_modified": null,
+      "etag": "\"8eba57d776b706f1486e1d81526ac7e1ca79ac9fd946a8adb3940830545503aa\"",
+      "min_bytes_threshold": 4096
+    }
+  },
+  "sources": [
+    {
+      "name": "MetaCubeX geosite/gfw.list（打底）",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.list",
+      "fetch_status": "ok",
+      "bytes": 68904,
+      "sha256": "22ef1a2f53774a394df069b4ce1240501d6ff83f5418b528c888265616af6d72",
+      "etag": "\"2d0e43d48dd00d3f9cf50e28160af4abb95064913b6f109997e339090e54bf6a\"",
+      "last_modified": null,
+      "upstream_commit": {
+        "sha": "e3cc6f2a78092bb9cd4edbdd86555443951fd714",
+        "date": "2026-12-26T02:31:35Z"
+      },
+      "domains": 4475,
+      "cidrs": 0,
+      "skipped": {}
+    },
+    {
+      "name": "Loyalsoldier v2ray-rules-dat gfw.txt（增量）",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/gfw.txt",
+      "fetch_status": "ok",
+      "bytes": 60427,
+      "sha256": "79f277eaebcae24ac69916bcbc27799c278b08ece96d7abb70544fc3acae4beb",
+      "etag": "\"ff2b0484bfa9da712d07d76bd5722575b01640e6bacb790f243aba70efc9eab1\"",
+      "last_modified": null,
+      "upstream_commit": {
+        "sha": "c419c143e7b2e61d4296781ff655aee3ca7f9da5",
+        "date": "2026-12-25T22:04:03Z"
+      },
+      "domains": 4497,
+      "cidrs": 0,
+      "skipped": {}
+    },
+    {
+      "name": "gfwlist/gfwlist gfwlist.txt（补漏，base64）",
+      "url": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt",
+      "fetch_status": "ok",
+      "bytes": 101400,
+      "sha256": "79a57d83d769f3e0cc8904ce46fe973b8c005706c5a1b7faf23d566b1343e849",
+      "etag": "\"e841bfae1fe03cc8430f7dd40f07428448b81a1815314873321fb5b7913a6c97\"",
+      "last_modified": null,
+      "upstream_commit": {
+        "sha": "0896299085113bb734522e63a497b3fdbc11ffcb",
+        "date": "2026-12-25T15:06:57Z"
+      },
+      "domains": 4155,
+      "cidrs": 0,
+      "skipped": {
+        "not-domain-rule": 272,
+        "autoproxy-whitelist": 32,
+        "wildcard": 14,
+        "regex": 1
+      }
+    }
+  ],
+  "whitelist_sources": [
+    {
+      "name": "MetaCubeX geosite/cn.list",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list",
+      "fetch_status": "ok",
+      "bytes": 1586617,
+      "sha256": "66eee01db8fc6e745be0ae2a68baaf0fdea6f6b5163e9d8992aae48be105a7d2",
+      "etag": "\"fbd74dd3115bf9702ce558d44ee34aa24368929e0bbc6f8c6d1aad3c3ca340f9\"",
+      "last_modified": null,
+      "upstream_commit": {
+        "sha": "e3cc6f2a78092bb9cd4edbdd86555443951fd714",
+        "date": "2026-12-26T02:31:35Z"
+      },
+      "domains": 108628,
+      "cidrs": 0,
+      "skipped": {}
+    },
+    {
+      "name": "Loyalsoldier v2ray-rules-dat direct-list.txt",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/direct-list.txt",
+      "fetch_status": "ok",
+      "bytes": 1359697,
+      "sha256": "e22f0c097850312f9c143c025b2f9044eac9e1774625fea5669fc8c25f7aed6c",
+      "etag": "\"81f1c8125019cb1e80d146b7dda8ad517db858dd77bd9eb2f87e748b3cded22f\"",
+      "last_modified": null,
+      "upstream_commit": {
+        "sha": "c419c143e7b2e61d4296781ff655aee3ca7f9da5",
+        "date": "2026-12-25T22:04:03Z"
+      },
+      "domains": 108094,
+      "cidrs": 0,
+      "skipped": {
+        "regexp": 3
+      }
+    }
+  ],
+  "stats": {
+    "gfw_cn_overlap": 0,
+    "gfw_in": 4497,
+    "removed_by_whitelist": 65,
+    "gfw_out": 4432,
+    "gfw_skipped": {
+      "not-domain-rule": 272,
+      "autoproxy-whitelist": 32,
+      "wildcard": 14,
+      "regex": 1
+    },
+    "previous_gfw_count": 4431
+  },
+  "thresholds": {
+    "min_gfw_domains": 3000,
+    "min_mrs_bytes": 10240,
+    "min_mrs_bytes_override": {
+      "zoo-ads.mrs": 4096,
+      "zoo-private.mrs": 512
+    },
+    "max_shrink_ratio": 0.4
+  },
+  "warnings": [],
+  "private_source": [
+    {
+      "name": "Loyalsoldier clash-rules private.txt",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+      "fetch_status": "ok",
+      "bytes": 3543,
+      "sha256": "f20b46983ebd1e1db63a4ee8296cfda07dcfb1cedb63517396c385c960fff7ac",
+      "etag": "\"924e9e0cf62f43822118cc66b0d3f694815d70d953eb1c03dbd58840761a89a3\"",
+      "last_modified": null,
+      "upstream_commit": {
+        "sha": "398bd0bccbc462cdc65f674e4b761575365882df",
+        "date": "2026-12-25T22:34:53Z"
+      },
+      "domains": 132,
+      "cidrs": 0,
+      "skipped": {}
+    }
+  ],
+  "urls": {
+    "base": "https://raw.githubusercontent.com/tsonbo/mihomo-rules/gh-pages",
+    "backup_base": "https://cdn.jsdelivr.net/gh/tsonbo/mihomo-rules@gh-pages",
+    "files": {
+      "zoo-gfw-domain.mrs": "https://raw.githubusercontent.com/tsonbo/mihomo-rules/gh-pages/zoo-gfw-domain.mrs",
+      "zoo-private.mrs": "https://raw.githubusercontent.com/tsonbo/mihomo-rules/gh-pages/zoo-private.mrs",
+      "zoo-cn-domain.mrs": "https://raw.githubusercontent.com/tsonbo/mihomo-rules/gh-pages/zoo-cn-domain.mrs",
+      "zoo-cn-ip.mrs": "https://raw.githubusercontent.com/tsonbo/mihomo-rules/gh-pages/zoo-cn-ip.mrs",
+      "zoo-ads.mrs": "https://raw.githubusercontent.com/tsonbo/mihomo-rules/gh-pages/zoo-ads.mrs"
+    }
+  }
+}
